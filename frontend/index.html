@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ECS Frontend</title>
+</head>
+<body>
+  <h2>Frontend deployed on ECS!</h2>
+  <p id="response">Loading backend...</p>
+
+  <script>
+    fetch("http://BACKEND_URL/api")
+      .then(res => res.json())
+      .then(data => document.getElementById("response").innerText = data.message)
+      .catch(() => document.getElementById("response").innerText = "Backend not reachable");
+  </script>
+</body>
+</html>
