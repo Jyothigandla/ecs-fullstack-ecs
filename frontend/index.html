@@ -8,10 +8,13 @@
   <p id="response">Loading backend...</p>
 
   <script>
-    fetch("http://BACKEND_URL/api")
+    // IMPORTANT: Replace BACKEND_ALB_DNS_HERE with your backend ALB DNS
+    fetch("http://ecs-backend-alb-1392891982.us-east-1.elb.amazonaws.com/api")
       .then(res => res.json())
       .then(data => document.getElementById("response").innerText = data.message)
       .catch(() => document.getElementById("response").innerText = "Backend not reachable");
   </script>
 </body>
 </html>
+
+
